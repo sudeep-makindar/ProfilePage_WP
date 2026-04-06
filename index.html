@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="formSection">
+  <h2>Resume Builder</h2>
+  <form id="profileForm">
+
+    <!-- Photo Upload -->
+    <div class="form-group photo-group">
+      <label>Profile Photo (optional)</label>
+      <div class="photo-box" id="photoBox">
+        <img id="photoPreview" class="photo-preview hidden" alt="Photo preview">
+        <span id="photoText" class="photo-text">Click to upload</span>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="name">
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Job Title</label>
+      <input type="text" id="title">
+      <div class="error" id="titleError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Date of Birth</label>
+      <input type="date" id="dob">
+      <div class="error" id="dobError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+      <input type="radio" name="gender" value="Other"> Other
+      <div class="error" id="genderError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="text" id="email">
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Mobile</label>
+      <input type="text" id="mobile">
+      <div class="error" id="mobileError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>LinkedIn</label>
+      <input type="text" id="linkedin">
+    </div>
+
+    <div class="form-group">
+      <label>GitHub / Portfolio</label>
+      <input type="text" id="github">
+    </div>
+
+    <div class="form-group">
+      <label>Address</label>
+      <textarea id="address"></textarea>
+      <div class="error" id="addressError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Skills</label>
+      <input type="checkbox" name="skills" value="Java"> Java
+      <input type="checkbox" name="skills" value="Python"> Python
+      <input type="checkbox" name="skills" value="Web"> Web
+      <input type="checkbox" name="skills" value="SQL"> SQL
+      <input type="checkbox" name="skills" value="C/C++"> C/C++
+      <input type="checkbox" name="skills" value="JavaScript"> JavaScript
+      <div class="error" id="skillsError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Languages</label>
+      <input type="text" id="languages" placeholder="English, Hindi">
+    </div>
+
+    <div class="form-group">
+      <label>Education</label>
+      <select id="education">
+        <option value="">Select</option>
+        <option>Bachelor's</option>
+        <option>Master's</option>
+        <option>PhD</option>
+      </select>
+      <div class="error" id="educationError"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Experience</label>
+      <textarea id="experience" placeholder="Your work experience"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Projects</label>
+      <textarea id="projects" placeholder="Your projects"></textarea>
+    </div>
+
+    <!-- New: Certifications -->
+    <div class="form-group">
+      <label>Certifications</label>
+      <textarea id="certifications" placeholder="e.g. AWS Cloud Practitioner, Google UX Design"></textarea>
+    </div>
+
+    <!-- New: Hobbies & Interests -->
+    <div class="form-group">
+      <label>Hobbies & Interests</label>
+      <input type="text" id="hobbies" placeholder="e.g. Reading, Chess, Photography">
+    </div>
+
+    <div class="form-group">
+      <label>Profile Summary</label>
+      <textarea id="summary"></textarea>
+      <div class="error" id="summaryError"></div>
+    </div>
+
+    <button type="submit">Build Resume</button>
+  </form>
+</div>
+
+<!-- Resume Output -->
+<div class="container hidden" id="resumeSection">
+  <div class="resume-actions">
+    <button id="editBtn">✏️ Edit Resume</button>
+    <button id="downloadBtn">📥 Download PDF</button>
+  </div>
+  <div id="profileDisplay"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="sc.js"></script>
+</body>
+</html>
